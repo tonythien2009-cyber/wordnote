@@ -494,7 +494,7 @@ object AnkiHelper {
     fun addNote(ctx: Context, deckId: Long, front: String, back: String): Res<Unit> = try {
         val modelId = readMap(ctx, "content://$AUTH/models/all")
             .firstOrNull { it.second == "Basic" }?.first
-            ?: return Res(null, "Không tìm thấy loại thẻ Basic trong AnkiDroid")
+            ?: throw IllegalStateException("Không tìm thấy loại thẻ Basic trong AnkiDroid")
 
         val values = ContentValues().apply {
             put("mid", modelId)
