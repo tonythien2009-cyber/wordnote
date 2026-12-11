@@ -502,7 +502,7 @@ object AnkiHelper {
             put("tags", "wordnote")
         }
         val noteUri = ctx.contentResolver.insert(Uri.parse("content://$AUTH/notes"), values)
-            ?: return Res(null, "AnkiDroid không tạo được thẻ")
+                        ?: throw IllegalStateException("AnkiDroid không tạo được thẻ")
 
         val cardValues = ContentValues().apply { put("deck_id", deckId) }
         ctx.contentResolver.update(Uri.withAppendedPath(noteUri, "cards"), cardValues, null, null)
